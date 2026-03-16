@@ -1,40 +1,22 @@
-def sestej(a, b):
-    return a + b
+# ... (funkcije ostanejo enake)
 
-def odstej(a, b):
-    return a - b
-
-def pomnozi(a, b):
-    return a * b
-
-def deli(a, b):
-    if b == 0:
-        return "Napaka: Deljenje z nič ni mogoče!"
-    return a / b
-
-print("Pozdrav! Mini kalkulator")
-print("1 = seštevanje")
-print("2 = odštevanje")
-print("3 = množenje")
-print("4 = deljenje")
-
-izbira = input("Kaj želiš narediti? (1, 2, 3 ali 4): ")
-
-if izbira == "1":
+if izbira == "0":
+    print("Izhod iz programa. Nasvidenje!")
+elif izbira == "1":
     x = float(input("Prvo število: "))
     y = float(input("Drugo število: "))
-    print(f"Rezultat: {sestej(x, y)}")
+    print(f"--- Rezultat seštevanja: {x} + {y} = {sestej(x, y)} ---")
 elif izbira == "2":
     x = float(input("Prvo število: "))
     y = float(input("Drugo število: "))
-    print(f"Rezultat: {odstej(x, y)}")
+    print(f"--- Rezultat odštevanja: {x} - {y} = {odstej(x, y)} ---")
 elif izbira == "3":
     x = float(input("Prvo število: "))
     y = float(input("Drugo število: "))
-    print(f"Rezultat: {pomnozi(x, y)}")
+    print(f"--- Rezultat množenja: {x} * {y} = {pomnozi(x, y)} ---")
 elif izbira == "4":
     x = float(input("Prvo število: "))
     y = float(input("Drugo število: "))
-    print(f"Rezultat: {deli(x, y)}")
+    print(f"--- Rezultat deljenja: {x} / {y} = {deli(x, y)} ---")
 else:
     print("Neveljavna izbira!")
