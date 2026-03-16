@@ -1,22 +1,48 @@
-# ... (funkcije ostanejo enake)
+# Seznam za hranjenje zgodovine
+zgodovina = []
 
-if izbira == "0":
-    print("Izhod iz programa. Nasvidenje!")
-elif izbira == "1":
-    x = float(input("Prvo število: "))
-    y = float(input("Drugo število: "))
-    print(f"--- Rezultat seštevanja: {x} + {y} = {sestej(x, y)} ---")
-elif izbira == "2":
-    x = float(input("Prvo število: "))
-    y = float(input("Drugo število: "))
-    print(f"--- Rezultat odštevanja: {x} - {y} = {odstej(x, y)} ---")
-elif izbira == "3":
-    x = float(input("Prvo število: "))
-    y = float(input("Drugo število: "))
-    print(f"--- Rezultat množenja: {x} * {y} = {pomnozi(x, y)} ---")
-elif izbira == "4":
-    x = float(input("Prvo število: "))
-    y = float(input("Drugo število: "))
-    print(f"--- Rezultat deljenja: {x} / {y} = {deli(x, y)} ---")
-else:
-    print("Neveljavna izbira!")
+def shrani_zgodovino(zapis):
+    zgodovina.append(zapis)
+    if len(zgodovina) > 3:
+        zgodovina.pop(0)  # Odstrani najstarejši izračun, da ostanejo le zadnji 3
+
+def sestej(a, b): return a + b
+def odstej(a, b): return a - b
+def pomnozi(a, b): return a * b
+def deli(a, b):
+    if b == 0: return "Napaka: Deljenje z 0"
+    return a / b
+
+while True:
+    print("\n--- Mini kalkulator ---")
+    print("1 = seštevanje | 2 = odštevanje | 3 = množenje | 4 = deljenje | 5 = zgodovina | 0 = izhod")
+    
+    izbira = input("Kaj želiš narediti?: ")
+
+    if izbira == "0":
+        print("Izhod iz programa. Nasvidenje!")
+        break
+    elif izbira == "5":
+        print(f"Zgodovina zadnjih izračunov: {zgodovina}")
+        continue
+    elif izbira in ["1", "2", "3", "4"]:
+        x = float(input("Prvo število: "))
+        y = float(input("Drugo število: "))
+        
+        if izbira == "1":
+            rez = sestej(x, y)
+            zapis = f"{x} + {y} = {rez}"
+        elif izbira == "2":
+            rez = odstej(x, y)
+            zapis = f"{x} - {y} = {rez}"
+        elif izbira == "3":
+            rez = pomnozi(x, y)
+            zapis = f"{x} * {y} = {rez}"
+        elif izbira == "4":
+            rez = deli(x, y)
+            zapis = f"{x} / {y} = {rez}"
+        
+        print(f"--- Rezultat: {zapis} ---")
+        shrani_zgodovino(zapis)
+    else:
+        print("Neveljavna izbira!")
